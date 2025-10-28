@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { X, Download, Mail, MapPin, Linkedin, ExternalLink } from 'lucide-react'
+import { X, Mail, MapPin, Linkedin, ExternalLink, Phone } from 'lucide-react'
 
 export default function CVModal() {
   const [isOpen, setIsOpen] = useState(false)
@@ -13,6 +13,7 @@ export default function CVModal() {
     nome: "Thiago Ruan Pereira",
     cargo: "Especialista em Automação de Processos | RPA | Python",
     email: "thiagoruanpereira@hotmail.com",
+    telefone: "+55 (45) 9 9985-5532",
     localizacao: "Toledo, PR",
     linkedin: "linkedin.com/in/thiago-ruan-pereira-aa31391a5",
     
@@ -55,9 +56,9 @@ export default function CVModal() {
     ],
     
     habilidades: {
-      linguagens: ["Python", "JavaScript","PL/SQL"],
+      linguagens: ["Python", "JavaScript", "PL/SQL"],
       databases: ["Oracle", "PostgreSQL", "SQL"],
-      automacao: ["UiPath (RPA)", "Python(PyAutoGui, Selenium)"],
+      automacao: ["UiPath (RPA)", "Python (PyAutoGui, Selenium)"],
       metodologias: ["SCRUM", "Kanban"],
       ferramentas: ["Git/Versionamento", "Docker"]
     },
@@ -99,10 +100,6 @@ export default function CVModal() {
     }
   }, [isOpen])
 
-  const handleDownload = () => {
-    alert('Em breve: Download do CV em PDF!\n\nPor enquanto, você pode usar Ctrl+P para imprimir esta página.')
-  }
-
   const modalContent = isOpen ? (
     <div 
       className="fixed inset-0 bg-black/70 backdrop-blur-sm p-4 animate-fadeIn overflow-y-auto flex items-center justify-center"
@@ -110,63 +107,58 @@ export default function CVModal() {
       onClick={() => setIsOpen(false)}
     >
       <div 
-        className="bg-white dark:bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slideUp custom-scrollbar my-auto"
+        className="bg-gray-50 dark:bg-slate-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slideUp custom-scrollbar my-auto border border-gray-200 dark:border-slate-700"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Header do Modal */}
-        <div className="sticky top-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 p-6 flex justify-between items-center z-10">
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+        <div className="sticky top-0 bg-gray-50/95 dark:bg-slate-800/95 backdrop-blur-sm border-b border-gray-200 dark:border-slate-700 p-6 flex justify-between items-center z-10">
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-cyan-600 to-blue-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent">
             Currículo Profissional
           </h2>
-          <div className="flex gap-2">
-            <button
-              onClick={handleDownload}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors group"
-              title="Baixar PDF"
-            >
-              <Download size={20} className="text-gray-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
-            </button>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors group"
-              title="Fechar (ESC)"
-            >
-              <X size={20} className="text-gray-600 dark:text-gray-400 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" />
-            </button>
-          </div>
+          <button
+            onClick={() => setIsOpen(false)}
+            className="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors group"
+            title="Fechar (ESC)"
+          >
+            <X size={20} className="text-gray-600 dark:text-gray-400 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" />
+          </button>
         </div>
 
         {/* Conteúdo do CV */}
         <div className="p-8 space-y-8">
           
           {/* Cabeçalho */}
-          <div className="text-center space-y-3 pb-6 border-b-2 border-gradient-to-r from-blue-600 to-purple-600">
+          <div className="text-center space-y-3 pb-6 border-b border-gray-200 dark:border-slate-700">
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white">{cvData.nome}</h1>
-            <p className="text-xl text-transparent bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text font-semibold">
+            <p className="text-xl bg-gradient-to-r from-gray-900 via-cyan-600 to-blue-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent font-bold">
               {cvData.cargo}
             </p>
             
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600 dark:text-gray-400 pt-2">
-              <a href={`mailto:${cvData.email}`} className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                <Mail size={16} />
-                {cvData.email}
-              </a>
-              <span className="flex items-center gap-1">
+              <span className="flex items-center gap-1 hover:text-cyan-500 transition-colors">
                 <MapPin size={16} />
                 {cvData.localizacao}
               </span>
-              <a href={`https://${cvData.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <a href={`https://${cvData.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">
                 <Linkedin size={16} />
                 LinkedIn
               </a>
+              <a href={`mailto:${cvData.email}`} className="flex items-center gap-1 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">
+                <Mail size={16} />
+                {cvData.email}
+              </a>
+              <span className="flex items-center gap-1 hover:text-cyan-500 transition-colors">
+                <Phone size={16} />
+                {cvData.telefone}
+              </span>
             </div>
           </div>
 
           {/* Resumo */}
           <div>
             <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-gradient-to-b from-cyan-500 to-blue-500 rounded-full"></div>
               Resumo Profissional
             </h3>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{cvData.resumo}</p>
@@ -175,19 +167,19 @@ export default function CVModal() {
           {/* Experiência */}
           <div>
             <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-gradient-to-b from-cyan-500 to-blue-500 rounded-full"></div>
               Experiência Profissional
             </h3>
             <div className="space-y-6">
               {cvData.experiencia.map((exp, index) => (
-                <div key={index} className="border-l-4 border-blue-500 pl-6 hover:border-purple-500 transition-colors">
+                <div key={index} className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
                   <h4 className="font-semibold text-lg text-gray-900 dark:text-white">{exp.cargo}</h4>
-                  <p className="text-blue-600 dark:text-blue-400 font-medium">{exp.empresa}</p>
+                  <p className="text-cyan-600 dark:text-cyan-400 font-medium">{exp.empresa}</p>
                   <p className="text-sm text-gray-500 dark:text-gray-500 mb-3">{exp.periodo}</p>
                   <ul className="space-y-2">
                     {exp.descricao.map((item, i) => (
                       <li key={i} className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2">
-                        <span className="text-blue-500 mt-1 font-bold">▸</span>
+                        <span className="text-cyan-500 mt-1 font-bold">▸</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -200,12 +192,12 @@ export default function CVModal() {
           {/* Projetos Destacados */}
           <div>
             <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-gradient-to-b from-cyan-500 to-blue-500 rounded-full"></div>
               Projetos Corporativos
             </h3>
             <div className="space-y-4">
               {cvData.projetos.map((projeto, index) => (
-                <div key={index} className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 p-5 rounded-xl border border-blue-200 dark:border-blue-800">
+                <div key={index} className="bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 p-5 rounded-xl border border-cyan-200 dark:border-cyan-800 hover:border-cyan-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
                   <h4 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">{projeto.titulo}</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{projeto.descricao}</p>
                 </div>
@@ -216,12 +208,12 @@ export default function CVModal() {
           {/* Educação */}
           <div>
             <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-gradient-to-b from-cyan-500 to-blue-500 rounded-full"></div>
               Formação Acadêmica
             </h3>
             <div className="space-y-4">
               {cvData.educacao.map((edu, index) => (
-                <div key={index} className="border-l-4 border-purple-500 pl-6">
+                <div key={index} className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300">
                   <h4 className="font-semibold text-gray-900 dark:text-white">{edu.curso}</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-400">{edu.instituicao}</p>
                   <p className="text-sm text-gray-500 dark:text-gray-500">{edu.periodo}</p>
@@ -233,55 +225,74 @@ export default function CVModal() {
           {/* Habilidades */}
           <div>
             <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-gradient-to-b from-cyan-500 to-blue-500 rounded-full"></div>
               Habilidades Técnicas
             </h3>
             <div className="grid md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Linguagens</h4>
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300">
+                <h4 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-cyan-500 rounded-full"></span>
+                  Linguagens
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {cvData.habilidades.linguagens.map((skill, i) => (
-                    <span key={i} className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
+                    <span key={i} className="px-3 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 rounded-md text-sm font-medium hover:scale-110 transition-transform cursor-default">
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-              <div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Bancos de Dados</h4>
+              
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300">
+                <h4 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                  Bancos de Dados
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {cvData.habilidades.databases.map((skill, i) => (
-                    <span key={i} className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium">
+                    <span key={i} className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md text-sm font-medium hover:scale-110 transition-transform cursor-default">
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-              <div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Automação</h4>
+              
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300">
+                <h4 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                  Automação
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {cvData.habilidades.automacao.map((skill, i) => (
-                    <span key={i} className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">
+                    <span key={i} className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-md text-sm font-medium hover:scale-110 transition-transform cursor-default">
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-              <div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Metodologias</h4>
+              
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300">
+                <h4 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                  Metodologias
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {cvData.habilidades.metodologias.map((skill, i) => (
-                    <span key={i} className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-medium">
+                    <span key={i} className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-md text-sm font-medium hover:scale-110 transition-transform cursor-default">
                       {skill}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="md:col-span-2">
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Ferramentas</h4>
+              
+              <div className="md:col-span-2 bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300">
+                <h4 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
+                  Ferramentas
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {cvData.habilidades.ferramentas.map((skill, i) => (
-                    <span key={i} className="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 rounded-full text-sm font-medium">
+                    <span key={i} className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-md text-sm font-medium hover:scale-110 transition-transform cursor-default">
                       {skill}
                     </span>
                   ))}
@@ -293,13 +304,13 @@ export default function CVModal() {
           {/* Idiomas */}
           <div>
             <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div>
+              <div className="w-1 h-6 bg-gradient-to-b from-cyan-500 to-blue-500 rounded-full"></div>
               Idiomas
             </h3>
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap gap-4">
               {cvData.idiomas.map((lang, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <span className="font-semibold text-gray-900 dark:text-white">{lang.idioma}:</span>
+                <div key={index} className="bg-white dark:bg-slate-900 px-5 py-3 rounded-xl border border-gray-200 dark:border-slate-700 hover:border-cyan-400/50 transition-all duration-300 hover:scale-105">
+                  <span className="font-semibold text-gray-900 dark:text-white">{lang.idioma}: </span>
                   <span className="text-gray-600 dark:text-gray-400">{lang.nivel}</span>
                 </div>
               ))}
@@ -341,18 +352,18 @@ export default function CVModal() {
           border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: linear-gradient(180deg, #2563eb, #9333ea);
+          background: linear-gradient(180deg, #06b6d4, #3b82f6);
           border-radius: 10px;
           transition: background 0.3s ease;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(180deg, #1d4ed8, #7e22ce);
+          background: linear-gradient(180deg, #0891b2, #2563eb);
         }
         
         /* Firefox */
         .custom-scrollbar {
           scrollbar-width: thin;
-          scrollbar-color: #2563eb rgba(0, 0, 0, 0.05);
+          scrollbar-color: #06b6d4 rgba(0, 0, 0, 0.05);
         }
       `}</style>
     </div>
@@ -363,7 +374,7 @@ export default function CVModal() {
       {/* Botão Preview CV */}
       <button
         onClick={() => setIsOpen(true)}
-        className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all font-medium flex items-center gap-2 shadow-lg hover:shadow-xl"
+        className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-xl hover:from-cyan-500 hover:to-blue-500 transition-all font-medium flex items-center gap-2 shadow-lg hover:shadow-xl hover:shadow-cyan-500/20"
       >
         <ExternalLink size={20} />
         Visualizar CV
