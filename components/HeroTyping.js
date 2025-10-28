@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 
 export default function TypingEffect() {
-  const fullText = "Hello I'm Thiago Ruan Pereira";
+  const fullText = "Thiago Ruan Pereira";
   const [text, setText] = useState("");
   const [index, setIndex] = useState(0);
 
@@ -18,9 +18,13 @@ export default function TypingEffect() {
   }, [index, text]);
 
   return (
-    <div className="text-6xl md:text-7xl font-bold">
-      <span className="text-gradient">{text}</span>
-      <span className="blinking-cursor">|</span>
+    <div className="text-6xl md:text-6xl font-bold color">
+      <span className="text-4xl font-bold mb-4 bg-gradient-to-r from-gray-900 via-cyan-600 to-blue-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent">
+        Hello I'm <br/>
+      </span>
+      <span className="bg-gradient-to-r from-gray-900 via-cyan-600 to-blue-600 dark:from-white dark:via-cyan-200 dark:to-cyan-400 bg-clip-text text-transparent">
+          {text}
+      </span>
     </div>
   );
 }
