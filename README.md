@@ -19,19 +19,6 @@
 
 Portfolio pessoal desenvolvido para apresentar meus projetos, habilidades e experiência profissional como **Especialista em Automação de Processos**. O site conta com design moderno, animações suaves e tema claro/escuro.
 
-### ✨ Principais Features
-
-- 🎨 **Design Moderno** - Interface clean e profissional
-- 🌓 **Dark Mode** - Alternância entre tema claro e escuro
-- ⚡ **Performance** - Otimizado com Next.js 14
-- 📱 **Responsivo** - Funciona perfeitamente em todos os dispositivos
-- 🎭 **Animações** - Micro-interações e efeitos visuais
-- 📄 **CV Modal** - Currículo completo em modal interativa
-- 🌟 **Estrelas Cadentes** - Efeito visual no hero
-- 🎯 **SEO Otimizado** - Meta tags e estrutura semântica
-
----
-
 ## 🛠️ Tecnologias Utilizadas
 
 ### Core
@@ -119,43 +106,6 @@ npm start
 ```
 
 ---
-
-## 🎨 Seções do Portfolio
-
-### 🏠 Hero
-- Apresentação com efeito de digitação
-- Badge de disponibilidade
-- Tags de tecnologias interativas
-- Efeito de estrelas cadentes no fundo
-
-### 👨‍💻 Sobre
-- Descrição profissional
-- Áreas de especialização
-- Call-to-action para CV
-
-### 🛠️ Skills
-- Categorias de habilidades técnicas
-- Cards interativos com hover effects
-- Ícones e gradientes personalizados
-
-### 💼 Projetos
-- Showcase de projetos corporativos
-- Links e descrições detalhadas
-- Design em cards responsivos
-
-### 📞 Contato
-- Links para redes sociais
-- Email e telefone
-- Layout clean e direto
-
-### 📄 CV Modal
-- Currículo completo em modal
-- Navegação por seções
-- Design profissional e imprimível
-- Fechar com ESC ou clique fora
-
----
-
 ## 🎯 Funcionalidades Especiais
 
 ### Dark Mode
@@ -198,7 +148,6 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 **Thiago Ruan Pereira**
 
-- Website: [thiagoruan.dev](https://meu-portfolio.vercel.app)
 - LinkedIn: [@thiago-ruan-pereira](https://linkedin.com/in/thiago-ruan-pereira-aa31391a5)
 - GitHub: [@ThiagooRuan](https://github.com/ThiagooRuan)
 - Email: thiagoruanpereira@hotmail.com
@@ -212,8 +161,6 @@ Se este projeto te ajudou de alguma forma, considere dar uma ⭐️!
 ---
 
 <div align="center">
-  
-  **Desenvolvido com 💙 por Thiago Ruan**
   
   © 2025 - Todos os direitos reservados
   
